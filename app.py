@@ -1,6 +1,6 @@
 """CPS 310 Recipe & Meal Planner starter application."""
 
-from recipe_utils import filter_by_category, load_config, load_recipes, search_by_name
+from recipe_utils import filter_by_category, load_config, load_recipes, search_by_name, search_by_ingredient
 
 
 def display_recipe(recipe):
@@ -60,6 +60,7 @@ def main():
         print("3. Filter recipes by category")
         print("4. View recipe details")
         print("5. Exit")
+        print("6. Search by ingredient")
 
         choice = input("\nChoose an option: ").strip()
 
@@ -73,11 +74,14 @@ def main():
             list_recipes(filter_by_category(recipes, category))
         elif choice == "4":
             choose_recipe(recipes)
+        elif choice == "6":
+            ingredient = input("Enter ingredient: ").strip()
+            list_recipes(search_by_ingredient(recipes, ingredient))
         elif choice == "5":
             print("Goodbye!")
             break
         else:
-            print("Invalid option. Please choose 1-5.")
+            print("Invalid option. Please choose 1-6.")
 
 
 if __name__ == "__main__":

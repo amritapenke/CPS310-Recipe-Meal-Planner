@@ -36,6 +36,7 @@ def test_filter_by_category_returns_matching_recipes():
     ]
     result = filter_by_category(recipes, "Dinner")
     assert result == [
+        
         {"name": "Chicken Alfredo", "category": "Dinner"},
         {"name": "Tomato Pasta", "category": "Dinner"},
     ]
@@ -79,3 +80,46 @@ def test_load_recipes_reads_json(tmp_path):
     ]
     recipe_file.write_text(json.dumps(sample), encoding="utf-8")
     assert load_recipes(recipe_file) == sample
+from recipe_utils import search_by_ingredient
+
+
+def test_ingredient_search_finds_match():
+    recipes = [
+        {
+            "name": "Chicken Alfredo",
+            "ingredients": [{"name": "chicken breast"}]
+        },
+        {
+            "name": "Tomato Pasta",
+            "ingredients": [{"name": "tomato"}]
+        }
+    ]
+
+    result = search_by_ingredient(recipes, "chicken")
+    assert result == [recipes[0]]
+
+
+def test_ingredient_search_case_insensitive():
+    recipes = [
+        {
+            "name": "Chicken Alfredo",
+            "ingredients": [{"name": "chicken breast"}]
+        }
+    ]
+
+    assert search_by_ingredient(recipes, "CHICKEN") == recipes
+
+
+def test_ingredient_search_no_match():
+    recipes = [
+        {
+            "name": "Tomato Pasta",
+            "ingredients": [{"name": "tomato"}]
+        }
+    ]
+
+    assert search_by_ingredient(recipes, "chicken") == []
+
+
+def test_ingredient_search_empty_term():
+    assert search_by_ingredient([], "") == []
