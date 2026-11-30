@@ -123,3 +123,26 @@ def test_ingredient_search_no_match():
 
 def test_ingredient_search_empty_term():
     assert search_by_ingredient([], "") == []
+
+from recipe_utils import random_meal_suggestion
+
+
+def test_random_meal_returns_available_recipe():
+    recipes = [{"name": "Pasta"}, {"name": "Salad"}]
+    assert random_meal_suggestion(recipes) in recipes
+
+
+def test_random_meal_single_recipe():
+    recipes = [{"name": "Pasta"}]
+    assert random_meal_suggestion(recipes) == recipes[0]
+
+
+def test_random_meal_empty_collection():
+    assert random_meal_suggestion([]) is None
+
+
+def test_random_meal_does_not_modify_recipes():
+    recipes = [{"name": "Pasta"}, {"name": "Salad"}]
+    original = recipes.copy()
+    random_meal_suggestion(recipes)
+    assert recipes == original

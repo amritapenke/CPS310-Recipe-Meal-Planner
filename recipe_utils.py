@@ -50,3 +50,9 @@ def search_by_ingredient(recipes, search_term):
             for ingredient in recipe["ingredients"]
         )
     ]
+
+
+def random_meal_suggestion(recipes):
+    """Return a random recipe or None if empty."""
+    import random
+    return random.choice(recipes) if recipes else None
