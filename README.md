@@ -49,3 +49,19 @@ python3 -m pytest -v
 ```
 
 You are expected to make your own design decisions as you extend the project during the final project.
+
+
+## Checkpoint 1 Features
+
+- Search by Ingredient: Case-insensitive ingredient search using menu option 6.
+- Random Meal Suggestion: Select menu option 7 to receive a random recipe.
+
+## Planned Final Feature
+
+- Scale Recipes by Servings.
+
+## Testing
+
+Run the complete automated test suite with:
+
+    python3 -m pytest -v
