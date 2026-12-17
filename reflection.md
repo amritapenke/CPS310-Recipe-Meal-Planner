@@ -1,110 +1,151 @@
-# CPS 310 — Checkpoint 1 Reflection
+# CPS 310 — Final Project Reflection
 
 Name: Amrita Penke
 Global ID: penke1s
+Project: Recipe & Meal Planner
 
-## 1. Selected Features
+## 1. Project Summary
 
-- Recipe Management: Search by Ingredient
-- Meal Planning: Random Meal Suggestion
-- Grocery/Calculations: Scale Recipes by Servings
+I selected Search by Ingredient, Random Meal Suggestion,
+and Scale Recipes by Servings. These features help users
+find recipes based on available ingredients, decide what
+to cook, and adjust ingredient quantities based on servings.
 
-The first two features are implemented.
-Recipe scaling is planned for the final submission.
+## 2. Feature Challenge
 
-## 2. Why I Selected These Features
+Recipe scaling was challenging because I needed to adjust
+all ingredient quantities without changing the original
+recipe. I also needed to handle invalid serving inputs
+and integrate the feature into the application menu.
 
-I selected these features because they improve the
-usability of the application. Ingredient search helps
-users find recipes based on available ingredients.
-Random meal suggestions help users decide what to cook.
-Recipe scaling will help users adjust ingredient
-quantities based on the required number of servings.
+## 3. Git Workflow
 
-## 3. Most Difficult Feature
+The feature/recipe-scaling branch and pull request #6
+represent my development process. I separated this work
+from main so I could develop and test the feature without
+affecting the stable version.
 
-Ingredient search was the most challenging feature
-so far because it required searching through nested
-ingredient data, handling case-insensitive input,
-and integrating the functionality into the application.
+## 4. Commit Quality
 
-## 4. GitHub Issues and Planned Work
+Commit 746802c is a good example because it contains
+the recipe scaling functionality, input validation,
+menu integration, and automated tests. The commit
+message clearly explains the purpose of the changes.
 
-My planned work is organized around three features:
+## 5. Testing Confidence
 
-- Implement ingredient-based recipe search
-- Implement random meal suggestion
-- Implement recipe scaling by servings
+The test_original_recipe_unchanged test gives me
+confidence because it verifies that scaling a recipe
+does not modify the original recipe data.
 
-## 5. Branches and Pull Requests
+My test suite increased from 7 original tests to
+24 passing tests after implementing all three features.
 
-I used feature/ingredient-search and
-feature/random-meal for feature development.
+## 6. Testing Curveball
 
-Pull request #4 merged ingredient search into main.
-Pull request #5 merged random meal suggestion into main.
+Passing tests do not guarantee that every possible
+user interaction works. During development, all 24
+tests passed even though app.py had a syntax error.
+This showed me why manually testing the application
+is also important.
 
-The random meal commit was initially made on the
-ingredient-search branch. I corrected the workflow
-by creating the random-meal branch and pushing it
-before merging the second pull request.
+## 7. Regression
 
-## 6. Meaningful Commit
+During ingredient search development, pytest exposed
+an IndentationError in recipe_utils.py during test
+collection. I corrected the indentation and reran
+the tests successfully.
 
-Commit 726b7bd:
-Implement ingredient search with automated tests.
+I also discovered a menu syntax error while manually
+testing recipe scaling and corrected it.
 
-This commit introduced ingredient-based searching,
-integrated it into the application menu, and added
-automated tests for the new functionality.
+## 8. Docker
 
-Commit 7aadc5c added random meal suggestion,
-additional tests, and README documentation.
+Docker provides a consistent Python environment,
+including the application files and dependencies.
+requirements.txt only specifies Python packages,
+while Docker also defines the runtime environment.
 
-## 7. Automated Testing
+Docker verification was configured through GitHub
+Actions because the Docker command was unavailable
+on my local Mac.
 
-The original project contained seven automated tests.
-I added four ingredient search tests and four random
-meal suggestion tests.
+## 9. Docker Curveball
 
-The new tests cover matching ingredients,
-case-insensitive searches, missing matches,
-empty search terms, random recipe selection,
-single-recipe collections, empty collections,
-and preservation of the original recipe collection.
+I would first check whether the required dependencies
+and application files were included in the image.
+I would also check the working directory and Python
+version because differences in the environment
+could cause the application to fail.
 
-I ran python3 -m pytest -v.
+## 10. Continuous Integration
 
-Final result on main: 15 tests passed.
+When I push a commit, GitHub Actions starts the
+configured workflow. It checks out the repository,
+sets up Python, installs dependencies, checks syntax,
+and runs pytest.
 
-## 8. Bug or Mistake Discovered
+The workflow also includes Docker build and container
+verification steps. Commit 2356b29 produced a successful
+GitHub Actions workflow run.
 
-During ingredient search development, pytest
-reported an IndentationError in recipe_utils.py.
-I corrected the indentation and reran the tests.
-All 11 tests passed after the correction.
-After implementing the second feature, all 15
-tests passed.
+## 11. CI Curveball
 
-## 9. Code Improvements
+A green CI result shows that the configured automated
+checks passed for that revision. It does not prove
+that the application has no bugs or that every
+possible user input has been tested.
 
-I would improve input validation and separate
-more of the interactive menu logic from the
-application's business logic. I would also add
-tests for interactive menu behavior.
+## 12. AI-Assisted Development
 
-## 10. Remaining Work
+I used ChatGPT to help implement recipe scaling,
+write automated tests, troubleshoot errors, and
+configure Docker and GitHub Actions.
 
-For the final submission, I plan to implement
-recipe scaling by servings, validate serving
-inputs, add automated tests, improve documentation,
-configure Docker and continuous integration,
-and review security and privacy practices.
+I verified the scaling suggestion through pytest
+and manually scaled Chicken Alfredo from 4 to 8
+servings. The ingredient quantities doubled correctly.
 
-## 11. AI-Assisted Development
+## 13. AI Judgment
 
-I used ChatGPT to assist with feature planning,
-Python implementation, automated tests, Git
-commands, troubleshooting, and reflection drafting.
-I ran the commands and tests in my local VS Code
-environment and merged the pull requests on GitHub.
+I would not trust AI-generated changes without
+reviewing and testing them. During menu integration,
+the application developed a syntax error that the
+existing tests did not detect.
+
+I corrected the error, manually verified the menu,
+and added a syntax check to the CI workflow.
+
+## 14. Security and Privacy
+
+I used Bandit to review the Python source code.
+It reported a low-severity B311 warning related
+to random.choice.
+
+Since the function is only used for meal suggestions
+and not for passwords or security tokens, standard
+random selection is appropriate for this purpose.
+
+I also considered keeping credentials, environment
+files, and unnecessary generated files out of Git.
+
+## 15. Professional Handoff
+
+The README provides instructions for installing
+dependencies, running the application, executing
+tests, and using Docker.
+
+The repository also contains automated tests,
+configuration files, a Dockerfile, GitHub Actions,
+and development history to help another developer
+understand and continue the project.
+
+## 16. Final Self-Assessment
+
+I am most proud of completing all three features
+and increasing the automated tests from 7 to 24.
+
+If I had another week, I would improve interactive
+menu testing and input validation because the
+existing unit tests do not cover every possible
+application interaction.
