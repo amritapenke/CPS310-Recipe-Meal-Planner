@@ -56,3 +56,26 @@ def random_meal_suggestion(recipes):
     """Return a random recipe or None if empty."""
     import random
     return random.choice(recipes) if recipes else None
+
+
+def scale_recipe(recipe, new_servings):
+    """Return a recipe scaled to the requested servings."""
+    from copy import deepcopy
+
+    if type(new_servings) is not int or new_servings <= 0:
+        raise ValueError("Servings must be a positive integer.")
+
+    original_servings = recipe["servings"]
+
+    if original_servings <= 0:
+        raise ValueError("Original servings must be positive.")
+
+    scaled = deepcopy(recipe)
+    factor = new_servings / original_servings
+
+    scaled["servings"] = new_servings
+
+    for ingredient in scaled["ingredients"]:
+        ingredient["quantity"] *= factor
+
+    return scaled
